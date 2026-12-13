@@ -181,15 +181,14 @@ each with a reason and an expiry date. CI's **Dependency audit** job
 (`node scripts/audit-check.mjs`) fails on any npm advisory not in that file,
 and on any expired entry. It also says when an entry is no longer needed.
 
-Currently: minimatch GHSA-g3hv-75wg-m249, bundled in aws-cdk-lib. It is
-used at synth time only, and the entry expires 2026-12-31, or earlier once an
-aws-cdk-lib release that bundles minimatch >= 11.0.1 passes the 14-day rule.
+Currently: minimatch GHSA-3924-r96c-gp9w (low), bundled in aws-cdk-lib.
+aws-cdk-lib 2.278.0 bundles minimatch 11.0.9, which fixes the earlier minimatch
+advisories but not this one (fixed in 11.0.10). It is used at synth time only,
+and the entry expires 2027-03-31, or earlier once an aws-cdk-lib release that
+bundles minimatch >= 11.0.10 passes the 14-day rule.
 
-Also: picomatch GHSA-fc5q-39xc-vjpf (high, ReDoS) in api, web and infra. It
-is dev and build tooling only (vite, vitest), in no production tree, and its
-globs come only from our own config. No fix existed when it was accepted
-(2026-11-18). The entry expires 2026-12-31, or earlier once a fixed picomatch
-passes the 14-day rule.
+History: picomatch GHSA-fc5q-39xc-vjpf was accepted on 2026-11-18 and removed
+on 2026-12-14, after GitHub withdrew the advisory.
 
 ## Dependabot PRs
 

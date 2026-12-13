@@ -2,40 +2,13 @@
   "comment": "Known advisories accepted on purpose, each with a reason and an expiry. scripts/audit-check.mjs (CI) fails on any advisory not listed here and on any expired entry.",
   "exceptions": [
     {
-      "advisory": "GHSA-g3hv-75wg-m249",
+      "advisory": "GHSA-3924-r96c-gp9w",
       "package": "minimatch",
       "dir": "infra",
       "path": "node_modules/aws-cdk-lib/node_modules/minimatch",
-      "reason": "Bundled inside aws-cdk-lib (inBundle), so overrides can't reach it, and no aws-cdk-lib release ships minimatch >= 11.0.1 yet. Used only at synth time on our own globs (CI and the developer machine), never on the production host.",
-      "until": "2026-12-31",
-      "remove_when": "an aws-cdk-lib release that bundles minimatch >= 11.0.1 passes the 14-day rule"
-    },
-    {
-      "advisory": "GHSA-fc5q-39xc-vjpf",
-      "package": "picomatch",
-      "dir": "api",
-      "path": "node_modules/picomatch",
-      "reason": "Dev/build tooling only (vite, vitest): not in any production tree (npm ls --omit=dev is clean in api, web and infra), and its globs come only from our own config. No fixed picomatch exists yet (the advisory covers <= 4.0.7, the newest release). Accepted by the owner on 2026-11-18.",
-      "until": "2026-12-31",
-      "remove_when": "a fixed picomatch passes the 14-day rule"
-    },
-    {
-      "advisory": "GHSA-fc5q-39xc-vjpf",
-      "package": "picomatch",
-      "dir": "web",
-      "path": "node_modules/picomatch",
-      "reason": "Dev/build tooling only (vite, vitest): not in any production tree (npm ls --omit=dev is clean in api, web and infra), and its globs come only from our own config. No fixed picomatch exists yet (the advisory covers <= 4.0.7, the newest release). Accepted by the owner on 2026-11-18.",
-      "until": "2026-12-31",
-      "remove_when": "a fixed picomatch passes the 14-day rule"
-    },
-    {
-      "advisory": "GHSA-fc5q-39xc-vjpf",
-      "package": "picomatch",
-      "dir": "infra",
-      "path": "node_modules/picomatch",
-      "reason": "Dev/build tooling only (vite, vitest): not in any production tree (npm ls --omit=dev is clean in api, web and infra), and its globs come only from our own config. No fixed picomatch exists yet (the advisory covers <= 4.0.7, the newest release). Accepted by the owner on 2026-11-18.",
-      "until": "2026-12-31",
-      "remove_when": "a fixed picomatch passes the 14-day rule"
+      "reason": "Low severity. Bundled inside aws-cdk-lib (inBundle), so overrides cannot reach it; aws-cdk-lib 2.278.0 (the newest past the 14-day rule) bundles minimatch 11.0.9, which fixes GHSA-g3hv-75wg-m249, GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4 and GHSA-hqmv-qgp3-jx75 but not this one (fixed in 11.0.10). Used only at synth time on our own globs (CI and the developer machine), never on the production host. Recorded 2026-12-14.",
+      "until": "2027-03-31",
+      "remove_when": "an aws-cdk-lib release that bundles minimatch >= 11.0.10 passes the 14-day rule"
     }
   ]
 }

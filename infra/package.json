@@ -12,12 +12,12 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "aws-cdk-lib": "2.273.0",
+    "aws-cdk-lib": "2.278.0",
     "constructs": "10.8.1"
   },
   "devDependencies": {
     "@types/node": "22.20.5",
-    "aws-cdk": "2.1144.0",
+    "aws-cdk": "2.1149.0",
     "tsx": "4.23.15",
     "typescript": "7.0.2",
     "vite": "8.3.4",

@@ -32,7 +32,7 @@ All four come from the Playwright run (`PHASE4_SCREENSHOTS=1 npm run e2e`) at 14
 | React | 19.3.0 | strict TypeScript (TS 7.0.2, `noUncheckedIndexedAccess`) |
 | Tailwind | v4.3.3 via `@tailwindcss/vite` | dark mode with the class strategy (`@custom-variant dark`) |
 | Data | TanStack Query 5.104.2 | problems, problem, "my submissions" (polls until done) |
-| Routing | React Router 8.4.0 | `/`, `/problems/:slug` |
+| Routing | React Router 8.5.3 (8.4.0 at Phase 4) | `/`, `/problems/:slug` |
 | Editor | `@monaco-editor/react` **4.7.0 (stable)** + `monaco-editor` 0.57.0 | see below |
 | Markdown | react-markdown 10.1.0 with `skipHtml` | raw HTML in statements is dropped, never rendered; no `rehype-raw` |
 | Tests | Vitest 5.0.4 + RTL 16.3.3 + jsdom; Playwright 1.64.0 (Chromium) | |
@@ -63,7 +63,7 @@ The editor component is `React.lazy`-loaded.
 | Full `monaco-editor` import (comparison only) | 291.19 kB | ≈80 language grammars + TS/HTML/JSON/CSS workers | 14.5 MB, 99 files |
 | Final app (4c, with react-markdown and pages) | 434.03 kB (135.03 kB gzip) | unchanged lazy chunk | — |
 
-**Security:** monaco-editor 0.57 pins `dompurify` 3.4.15, which has 2 low-severity advisories affecting `IN_PLACE` mode. An npm `overrides` entry bumps it to the patched 3.4.17, and `npm audit` is clean. npm's own suggestion (downgrade Monaco to 0.56) was rejected as a breaking change.
+**Security:** monaco-editor 0.57 pins `dompurify` 3.4.15, which has 2 low-severity advisories affecting `IN_PLACE` mode. An npm `overrides` entry bumps it to the patched 3.4.17 (3.5.0 since 2026-12-14, for GHSA-qm7q-q8h9-jg8q and GHSA-hrxw-jjj6-2g2j), and `npm audit` is clean. npm's own suggestion (downgrade Monaco to 0.56) was rejected as a breaking change.
 
 ## Pages and behaviour
 
